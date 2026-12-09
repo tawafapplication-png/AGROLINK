@@ -1,0 +1,118 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+/// نصوص وإعدادات الموقع (مفتاح ← قيمة)
+model SiteText {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+}
+
+/// عناصر القوائم العامة: الإحصائيات، المراحل، القيم، التاريخ، المناطق...
+model ContentItem {
+  id        Int      @id @default(autoincrement())
+  group     String
+  title     String
+  text      String   @default("")
+  extra     String   @default("")
+  icon      String   @default("")
+  order     Int      @default(0)
+  createdAt DateTime @default(now())
+
+  @@index([group, order])
+  /// ترجمات EN/TR كـ JSON: {"en": {"field": "..."}, "tr": {...}} — العربية في الأعمدة الأصلية وهي الاحتياطي
+  i18n      String   @default("{}")
+}
+
+model Category {
+  id       Int       @id @default(autoincrement())
+  slug     String    @unique
+  name     String
+  order    Int       @default(0)
+  products Product[]
+  /// ترجمات EN/TR كـ JSON: {"en": {"field": "..."}, "tr": {...}} — العربية في الأعمدة الأصلية وهي الاحتياطي
+  i18n      String   @default("{}")
+}
+
+model Product {
+  id         Int      @id @default(autoincrement())
+  slug       String   @unique
+  name       String
+  categoryId Int
+  category   Category @relation(fields: [categoryId], references: [id], onDelete: Restrict)
+  organic    Boolean  @default(false)
+  core       Boolean  @default(false)
+  published  Boolean  @default(true)
+  summary    String
+  highlight  String   @default("")
+  /// JSON: [["الرطوبة","≤ ١٣٪"], ...]
+  specs      String   @default("[]")
+  moq        String   @default("")
+  packaging  String   @default("")
+  image      String   @default("")
+  order      Int      @default(0)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+  /// ترجمات EN/TR كـ JSON: {"en": {"field": "..."}, "tr": {...}} — العربية في الأعمدة الأصلية وهي الاحتياطي
+  i18n      String   @default("{}")
+}
+
+model Service {
+  id       Int    @id @default(autoincrement())
+  slug     String @unique
+  title    String
+  summary  String
+  longText String @default("")
+  /// JSON: ["...", "..."]
+  details  String @default("[]")
+  icon     String @default("")
+  image    String @default("")
+  order    Int    @default(0)
+  /// ترجمات EN/TR كـ JSON: {"en": {"field": "..."}, "tr": {...}} — العربية في الأعمدة الأصلية وهي الاحتياطي
+  i18n      String   @default("{}")
+}
+
+model Certificate {
+  id          Int    @id @default(autoincrement())
+  slug        String @unique
+  code        String
+  title       String
+  number      String @default("")
+  validUntil  String @default("")
+  scope       String @default("")
+  description String @default("")
+  pdfUrl      String @default("")
+  image       String @default("")
+  order       Int    @default(0)
+  /// ترجمات EN/TR كـ JSON: {"en": {"field": "..."}, "tr": {...}} — العربية في الأعمدة الأصلية وهي الاحتياطي
+  i18n      String   @default("{}")
+}
+
+model LegalDoc {
+  slug     String @id
+  title    String
+  updated  String
+  intro    String
+  /// JSON: [{ "title": "...", "body": ["..."] }]
+  sections String @default("[]")
+  /// ترجمات EN/TR كـ JSON: {"en": {"field": "..."}, "tr": {...}} — العربية في الأعمدة الأصلية وهي الاحتياطي
+  i18n      String   @default("{}")
+}
+
+model ContactMessage {
+  id        Int      @id @default(autoincrement())
+  name      String
+  company   String   @default("")
+  email     String
+  phone     String   @default("")
+  product   String   @default("")
+  message   String
+  read      Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
