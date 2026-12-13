@@ -21,7 +21,7 @@ export async function CategoryFilter({ active, categories, organicCount }: { act
         ))}
         <Link href="/products?category=organic" scroll={false}
           className={cn(chip, "inline-flex items-center gap-1.5",
-            active === "organic" ? "border-secondary-500 bg-secondary-500 text-white" : "border-secondary-300 text-secondary-700 hover:border-secondary-500")}>
+            active === "organic" ? "border-secondary-500 bg-secondary-500 text-gray-900" : "border-secondary-300 text-secondary-700 hover:border-secondary-500")}>
           <Leaf className="size-3.5" /> {common.organicCertified}
           <span className="text-xs opacity-70">{organicCount}</span>
         </Link>

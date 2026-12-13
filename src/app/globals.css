@@ -3,33 +3,35 @@
 @theme {
   --font-sans: var(--font-inter), system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
 
-  --color-primary-50: #f0faf4;
-  --color-primary-100: #dcf4e5;
-  --color-primary-200: #bce9cd;
-  --color-primary-300: #8dd7ab;
-  --color-primary-400: #57be82;
-  --color-primary-500: #33a261;
-  --color-primary-600: #1d7a45;
-  --color-primary-700: #166534;
-  --color-primary-800: #14532d;
-  --color-primary-900: #0f3d21;
-  --color-primary-950: #082715;
+  /* Thimar Qadir identity: fruit green #365D08 (800), growth green #567D17 (600),
+     quality gold #C89012 (secondary-500), nature brown #6B3514 (earth-700), grain beige #F4F0E7. */
+  --color-primary-50: #f5f8ec;
+  --color-primary-100: #e8f0d3;
+  --color-primary-200: #d2e2a9;
+  --color-primary-300: #b3cd75;
+  --color-primary-400: #8fb046;
+  --color-primary-500: #6f952a;
+  --color-primary-600: #567d17;
+  --color-primary-700: #446a0f;
+  --color-primary-800: #365d08;
+  --color-primary-900: #2a4807;
+  --color-primary-950: #172905;
 
-  --color-secondary-100: #e5f2be;
-  --color-secondary-300: #afd444;
-  --color-secondary-400: #94c21e;
-  --color-secondary-500: #8ab800;
-  --color-secondary-600: #6d9200;
-  --color-secondary-700: #536f00;
-  --color-secondary-800: #3f5500;
+  --color-secondary-100: #f8edcf;
+  --color-secondary-300: #e6c063;
+  --color-secondary-400: #d9a52a;
+  --color-secondary-500: #c89012;
+  --color-secondary-600: #9c700d;
+  --color-secondary-700: #7d590b;
+  --color-secondary-800: #634610;
 
-  --color-earth-100: #f2ebe0;
-  --color-earth-300: #d1b896;
-  --color-earth-700: #714d33;
+  --color-earth-100: #f4f0e7;
+  --color-earth-300: #c9a98a;
+  --color-earth-700: #6b3514;
 
-  --color-cream: #f7f5f0;
+  --color-cream: #f4f0e7;
   /* Soft neutral canvas used behind cards (site sections + admin). */
-  --color-canvas: #f6f8f7;
+  --color-canvas: #f7f7f2;
 
   /* Radius scale: one family of soft corners everywhere. */
   --radius-sm: 0.375rem;
@@ -177,7 +179,7 @@
   /* Loading placeholder */
   .skeleton {
     @apply rounded-lg;
-    background: linear-gradient(90deg, var(--skeleton-a, #eef1ef) 0%, var(--skeleton-b, #f7f9f8) 50%, var(--skeleton-a, #eef1ef) 100%) 0 0 / 200% 100%;
+    background: linear-gradient(90deg, var(--skeleton-a, #efefe7) 0%, var(--skeleton-b, #f8f8f3) 50%, var(--skeleton-a, #efefe7) 100%) 0 0 / 200% 100%;
     animation: var(--animate-shimmer);
   }
 }

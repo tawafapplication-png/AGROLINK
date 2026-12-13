@@ -15,7 +15,7 @@ export async function Header() {
   return (
     <>
       <TopBar phone={t["contact.phone"]} email={t["contact.email"]} />
-      <header className="sticky top-0 z-40 border-b border-gray-900/[0.06] bg-white/75 shadow-[0_1px_12px_-6px_rgb(8_39_21/0.08)] backdrop-blur-xl backdrop-saturate-150">
+      <header className="sticky top-0 z-40 border-b border-gray-900/[0.06] bg-white/75 shadow-[0_1px_12px_-6px_rgb(23_41_5/0.08)] backdrop-blur-xl backdrop-saturate-150">
         <div className="container-x flex h-[72px] items-center justify-between gap-6">
           <Logo label={m.site.common.logoHome} name={t["site.name"]} nameLatin={t["site.nameLatin"]} />
           <DesktopNav nav={nav} label={m.site.common.mainMenu} />
