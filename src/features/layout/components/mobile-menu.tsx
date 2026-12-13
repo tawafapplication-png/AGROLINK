@@ -29,7 +29,7 @@ export function MobileMenu({ nav, name, phone, email, catalogUrl }: { nav: NavGr
   return (
     <>
       <button type="button" aria-label={m.site.common.openMenu} aria-expanded={open} onClick={() => setOpen(true)}
-        className="pressable grid size-10 place-items-center rounded-xl text-gray-700 hover:bg-gray-900/[0.05] lg:hidden">
+        className="pressable grid size-[40px] place-items-center rounded-xl text-gray-700 hover:bg-gray-900/[0.05] lg:hidden">
         <Menu className="size-6" />
       </button>
 
