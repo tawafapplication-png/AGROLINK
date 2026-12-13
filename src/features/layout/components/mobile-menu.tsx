@@ -10,12 +10,14 @@ import { cn } from "@/shared/lib/cn";
 import type { NavGroup } from "../data/navigation";
 import { LanguageSwitcher } from "@/shared/i18n/language-switcher";
 import { useI18n } from "@/shared/i18n/provider";
+import { isActiveNav, useNavPath } from "./site-navigation";
 
 export function MobileMenu({ nav, name, phone, email, catalogUrl }: { nav: NavGroup[]; name: string; phone: string; email: string; catalogUrl: string }) {
   const [open, setOpen] = useState(false);
   const [expanded, setExpanded] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
   const pathname = usePathname();
+  const path = useNavPath();
   const { m } = useI18n();
 
   useEffect(() => setMounted(true), []);
@@ -46,34 +48,44 @@ export function MobileMenu({ nav, name, phone, email, catalogUrl }: { nav: NavGr
             <X className="size-6" />
           </button>
         </div>
-        <nav className="flex-1 overflow-y-auto p-4">
+        {/* Any link closes the panel at once, so the press is felt before the next page arrives. */}
+        <nav className="flex-1 overflow-y-auto p-4" onClick={(e) => { if ((e.target as Element).closest("a")) close(); }}>
           <ul className="space-y-1">
-            {nav.map((item) => (
+            {nav.map((item) => {
+              const active = isActiveNav(path, item.href);
+              return (
               <li key={item.label}>
                 {item.children ? (
                   <>
                     <button type="button" onClick={() => setExpanded(expanded === item.label ? null : item.label)}
                       aria-expanded={expanded === item.label}
-                      className="flex w-full items-center justify-between rounded-xl px-3 py-3 font-semibold text-gray-800 transition-colors hover:bg-gray-900/[0.04]">
+                      className={cn("flex w-full items-center justify-between rounded-xl px-3 py-3 font-semibold transition-[color,background-color,transform] duration-200 active:scale-[0.98]",
+                        active ? "bg-primary-50 text-primary-800 active:bg-primary-100" : "text-gray-800 hover:bg-gray-900/[0.04] active:bg-gray-900/[0.07]")}>
                       {item.label}
                       <ChevronDown className={cn("size-4 text-gray-400 transition-transform duration-300", expanded === item.label && "rotate-180 text-primary-700")} />
                     </button>
                     <div className={cn("grid transition-[grid-template-rows,opacity] duration-300", expanded === item.label ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0")}>
                       <ul className="ms-4 overflow-hidden border-s border-primary-100 ps-3" inert={expanded !== item.label}>
                         {item.children.map((c) => (
-                          <li key={c.href}><Link href={c.href} className="block rounded-lg px-2 py-2 text-sm text-gray-600 transition-colors hover:bg-primary-50 hover:text-primary-700">{c.label}</Link></li>
+                          <li key={c.href}><Link href={c.href} className="block rounded-lg px-2 py-2 text-sm text-gray-600 transition-colors hover:bg-primary-50 hover:text-primary-700 active:bg-primary-100 active:text-primary-800">{c.label}</Link></li>
                         ))}
                         {item.footer && (
-                          <li><Link href={item.footer.href} className="block py-2 text-sm font-semibold text-primary-700">{item.footer.label}</Link></li>
+                          <li><Link href={item.footer.href} className="block rounded-lg px-2 py-2 text-sm font-semibold text-primary-700 transition-colors active:bg-primary-100">{item.footer.label}</Link></li>
                         )}
                       </ul>
                     </div>
                   </>
                 ) : (
-                  <Link href={item.href} className="block rounded-xl px-3 py-3 font-semibold text-gray-800 transition-colors hover:bg-gray-900/[0.04]">{item.label}</Link>
+                  <Link href={item.href} aria-current={active ? "page" : undefined}
+                    className={cn("flex items-center justify-between rounded-xl px-3 py-3 font-semibold transition-[color,background-color,transform] duration-200 active:scale-[0.98]",
+                      active ? "bg-primary-50 text-primary-800 active:bg-primary-100" : "text-gray-800 hover:bg-gray-900/[0.04] active:bg-gray-900/[0.07]")}>
+                    {item.label}
+                    {active && <span aria-hidden className="size-1.5 rounded-full bg-primary-600" />}
+                  </Link>
                 )}
               </li>
-            ))}
+              );
+            })}
           </ul>
         </nav>
         <div className="space-y-3 border-t border-gray-900/5 bg-canvas/60 p-5 text-sm text-gray-600">
