@@ -10,6 +10,6 @@ export function createPrismaClient() {
   const url = process.env.TURSO_DATABASE_URL;
   if (!url) return new PrismaClient();
   // The schema's datasource still names DATABASE_URL; with an adapter it is never used to connect.
-  process.env.DATABASE_URL ??= "file:./dev.db";
+  process.env.DATABASE_URL ||= "file:./dev.db";
   return new PrismaClient({ adapter: new PrismaLibSQL({ url, authToken: process.env.TURSO_AUTH_TOKEN }) });
 }

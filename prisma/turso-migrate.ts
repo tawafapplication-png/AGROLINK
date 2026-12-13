@@ -1,6 +1,8 @@
-// Applies prisma/migrations/*/migration.sql to the Turso database (Prisma Migrate can't connect to Turso).
-// Runs on every Vercel build; already-applied migrations are skipped. Local development keeps using
-// `npm run db:migrate` on the SQLite file.
+// Prepares the Turso database before every Vercel build (`npm run build` runs it first):
+// 1. applies prisma/migrations/*/migration.sql (Prisma Migrate can't connect to Turso) — applied ones are skipped;
+// 2. fills the initial content, only when the database is empty (prisma/seed.ts checks).
+// Local development keeps using `npm run db:migrate` / `npm run db:setup` on the SQLite file.
+import { execSync } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import { createClient } from "@libsql/client";
@@ -29,6 +31,8 @@ async function main() {
   }
   console.log(applied ? `Turso: ${applied} migration(s) applied.` : "Turso: database is up to date.");
   db.close();
+
+  execSync("npx tsx prisma/seed.ts", { stdio: "inherit", cwd: path.join(__dirname, "..") });
 }
 
 main().catch((e) => {

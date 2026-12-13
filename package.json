@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "tsx prisma/turso-migrate.ts && next build",
     "start": "next start",
     "lint": "next lint",
     "postinstall": "prisma generate",
@@ -13,8 +13,8 @@
     "db:i18n": "tsx prisma/backfill-i18n.ts",
     "db:setup": "prisma migrate deploy && prisma db seed && tsx prisma/backfill-i18n.ts",
     "db:studio": "prisma studio",
-    "db:turso": "tsx prisma/turso-migrate.ts && tsx prisma/seed.ts",
-    "vercel-build": "prisma generate && tsx prisma/turso-migrate.ts && tsx prisma/seed.ts && next build"
+    "db:turso": "tsx prisma/turso-migrate.ts",
+    "vercel-build": "prisma generate && npm run build"
   },
   "dependencies": {
     "@libsql/client": "0.8.1",
