@@ -1,5 +1,6 @@
 import type { Texts } from "@/features/site-content/server/queries";
 import { getMessages } from "@/shared/i18n/server";
+import { phonesOf } from "@/shared/lib/phone";
 
 
 export async function CompanyInfo({ t }: { t: Texts }) {
@@ -9,7 +10,7 @@ export async function CompanyInfo({ t }: { t: Texts }) {
     [info.founded, t["site.foundedAt"]],
     [info.address, t["contact.address"]],
     [info.scope, t["site.activityScope"]],
-    [info.phone, t["contact.phone"], true],
+    [info.phone, phonesOf(t).join("  ·  "), true],
     [info.email, t["contact.email"]],
   ];
   return (

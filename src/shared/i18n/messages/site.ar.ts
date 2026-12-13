@@ -165,6 +165,7 @@ export const siteAr = {
     infoTitle: "معلومات التواصل",
     address: "عنواننا",
     phone: "الهاتف",
+    whatsapp: "واتساب",
     email: "البريد الإلكتروني",
     hours: "ساعات العمل",
     catalog: "الكتالوج الإلكتروني",

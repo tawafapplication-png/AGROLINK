@@ -166,6 +166,7 @@ export const siteEn: SiteMessages = {
     infoTitle: "Contact information",
     address: "Our address",
     phone: "Phone",
+    whatsapp: "WhatsApp",
     email: "Email",
     hours: "Working hours",
     catalog: "E-Catalogue",

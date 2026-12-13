@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { Facebook, Instagram, Linkedin, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
+import { Facebook, Instagram, Linkedin, Mail, MapPin, MessageCircle, Phone, ShieldCheck } from "lucide-react";
+import { phonesOf, telHref, whatsappHref } from "@/shared/lib/phone";
 import { getCertificates } from "@/features/certificates/server/queries";
 import { getCategories } from "@/features/products/server/queries";
 import { getTexts } from "@/features/site-content/server/queries";
@@ -58,7 +59,12 @@ export async function Footer() {
 
         <FooterCol title={f.contact}>
           <li className="flex gap-2 text-sm leading-7 text-white/60"><MapPin className="mt-1.5 size-4 shrink-0" />{t["contact.address"]}</li>
-          <li><a href={`tel:${t["contact.phone"].replace(/\s/g, "")}`} className="flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"><Phone className="size-4" /><span dir="ltr">{t["contact.phone"]}</span></a></li>
+          {phonesOf(t).map((p) => (
+            <li key={p}><a href={telHref(p)} className="flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"><Phone className="size-4" /><span dir="ltr">{p}</span></a></li>
+          ))}
+          {t["contact.whatsapp"]?.trim() && (
+            <li><a href={whatsappHref(t["contact.whatsapp"])} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"><MessageCircle className="size-4" /><span>{m.site.contact.whatsapp}</span></a></li>
+          )}
           <li><a href={`mailto:${t["contact.email"]}`} className="flex items-center gap-2 text-sm text-white/60 transition-colors hover:text-white"><Mail className="size-4" />{t["contact.email"]}</a></li>
         </FooterCol>
       </div>

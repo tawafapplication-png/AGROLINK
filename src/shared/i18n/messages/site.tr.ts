@@ -166,6 +166,7 @@ export const siteTr: SiteMessages = {
     infoTitle: "İletişim bilgileri",
     address: "Adresimiz",
     phone: "Telefon",
+    whatsapp: "WhatsApp",
     email: "E-posta",
     hours: "Çalışma saatleri",
     catalog: "E-Katalog",
