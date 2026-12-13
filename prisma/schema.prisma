@@ -1,5 +1,7 @@
 generator client {
-  provider = "prisma-client-js"
+  provider        = "prisma-client-js"
+  // Turso (libSQL) in production — see src/shared/db/client.ts
+  previewFeatures = ["driverAdapters"]
 }
 
 datasource db {

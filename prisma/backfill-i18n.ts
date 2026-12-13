@@ -1,10 +1,10 @@
 // Adds EN/TR translations to an existing database (rows seeded before translations existed).
 // Only fills rows whose `i18n` is still empty, so translations entered in the admin are never overwritten.
 // Run: npm run db:i18n
-import { PrismaClient } from "@prisma/client";
+import { createPrismaClient } from "../src/shared/db/client";
 import { i18nFor } from "./translations";
 
-const db = new PrismaClient();
+const db = createPrismaClient();
 const empty = (v: string) => !v || v === "{}";
 
 async function main() {

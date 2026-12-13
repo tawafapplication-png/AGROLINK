@@ -98,7 +98,9 @@ export const adminTr: AdminMessages = {
   upload: {
     none: "Dosya seçilmedi",
     type: "Desteklenmeyen dosya türü (JPG, PNG, WEBP, AVIF, GIF, PDF)",
-    size: "En fazla 8 MB",
+    size: "En fazla 4 MB",
+    storage: "Bu sunucuda dosya yükleme ayarlı değil: projeye Vercel Blob bağlayın (BLOB_READ_WRITE_TOKEN).",
+    failed: "Dosya yüklenemedi, lütfen tekrar deneyin.",
     button: "Dosya yükle",
     remove: "Kaldır",
     placeholder: "https://... veya dosya yükleyin",

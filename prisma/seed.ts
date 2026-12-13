@@ -1,9 +1,8 @@
 /* eslint-disable */
-import { PrismaClient } from "@prisma/client";
-
+import { createPrismaClient } from "../src/shared/db/client";
 import { i18nFor } from "./translations";
 
-const db = new PrismaClient();
+const db = createPrismaClient();
 const pic = (k: string, w = 800, h = 600) => `https://picsum.photos/seed/${k}/${w}/${h}`;
 const MOQ = "حاوية كاملة (قرابة ٢٥ طناً) · يمكن الشحن الجزئي حسب الطلب";
 const PACK = "أكياس PP من ٥ إلى ٥٠ كغ · أكياس جامبو ١٠٠٠–١٢٥٠ كغ · تعبئة بعلامة المشتري";

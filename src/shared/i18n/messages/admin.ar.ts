@@ -97,7 +97,9 @@ export const adminAr = {
   upload: {
     none: "لم يتم اختيار ملف",
     type: "نوع الملف غير مدعوم (JPG, PNG, WEBP, AVIF, GIF, PDF)",
-    size: "الحد الأقصى ٨ ميجابايت",
+    size: "الحد الأقصى ٤ ميجابايت",
+    storage: "رفع الملفات غير مفعّل على الخادم: اربط Vercel Blob بالمشروع (BLOB_READ_WRITE_TOKEN).",
+    failed: "تعذّر رفع الملف، حاول مرة أخرى.",
     button: "رفع ملف",
     remove: "إزالة",
     placeholder: "https://... أو ارفع ملفاً",

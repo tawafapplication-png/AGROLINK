@@ -10,7 +10,7 @@ npm run dev            # http://localhost:3000  — الإدارة: /admin
 
 ## الهيكلية
 ```
-prisma/                 schema.prisma · migrations · seed.ts (المحتوى الأولي)
+prisma/                 schema.prisma · migrations · seed.ts (المحتوى الأولي) · turso-migrate.ts
 src/
 ├─ middleware.ts        حماية /admin بجلسة JWT
 ├─ app/
@@ -18,7 +18,7 @@ src/
 │  ├─ admin/login       تسجيل الدخول
 │  ├─ admin/(panel)/    لوحة الإدارة (products, categories, services, certificates,
 │  │                    content/[group], texts/[section], legal/[slug], messages)
-│  └─ uploads/[file]    عرض الملفات المرفوعة
+│  └─ uploads/[file]    عرض الملفات المرفوعة محلياً (في الإنتاج: Vercel Blob)
 ├─ features/
 │  ├─ <feature>/
 │  │  ├─ components/    مكونات العرض في الموقع
@@ -47,7 +47,33 @@ src/
 
 كل حفظ يعيد توليد صفحات الموقع فوراً (`revalidatePath`).
 
-## ملاحظات للإنتاج
-- SQLite مناسب لخادم واحد. للتبديل إلى PostgreSQL: غيّر `provider` و`DATABASE_URL` ثم `prisma migrate dev`.
-- الملفات المرفوعة تُحفظ في `uploads/` على القرص — تحتاج استضافة بقرص دائم (VPS/Docker)، وليست مناسبة لـ Vercel كما هي.
+## النشر على Vercel (مجاناً)
+
+قاعدة البيانات في الإنتاج هي **Turso** (نفس SQLite لكن مستضافة، خطتها المجانية بلا بطاقة)،
+والملفات المرفوعة من لوحة الإدارة تُحفظ في **Vercel Blob** (ضمن خطة Vercel المجانية).
+محلياً لا يتغيّر شيء: ملف `prisma/dev.db` ومجلد `uploads/`.
+
+1. **Turso**: أنشئ حساباً على [turso.tech](https://turso.tech) ثم قاعدة بيانات (من الموقع أو بـ `turso db create agrolink`).
+   انسخ رابطها (`libsql://...`) وأنشئ لها Token.
+2. **Vercel**: استورد المستودع من GitHub. في *Settings → Environment Variables* أضف:
+   | المتغير | القيمة |
+   |---|---|
+   | `TURSO_DATABASE_URL` | رابط قاعدة Turso (`libsql://...`) |
+   | `TURSO_AUTH_TOKEN` | الـ Token |
+   | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | بيانات دخول الإدارة |
+   | `SESSION_SECRET` | نص عشوائي 32+ حرفاً (`openssl rand -base64 32`) |
+3. **Vercel Blob**: من تبويب *Storage* في المشروع أنشئ Blob store واربطه بالمشروع — يضيف `BLOB_READ_WRITE_TOKEN` تلقائياً.
+4. أعد النشر (*Redeploy*).
+
+عند كل نشر يشغّل Vercel الأمر `npm run vercel-build`، وهو:
+- يطبّق ملفات `prisma/migrations` الجديدة على Turso (`prisma/turso-migrate.ts`) — المطبّقة سابقاً تُتخطّى.
+- يملأ المحتوى الأولي **فقط إذا كانت القاعدة فارغة** (أول نشر)، فلا يمسّ ما عدّلته من لوحة الإدارة.
+- ثم يبني الموقع.
+
+لتجهيز قاعدة Turso من جهازك بدلاً من ذلك: ضع `TURSO_DATABASE_URL` و`TURSO_AUTH_TOKEN` في `.env` ثم `npm run db:turso`.
+
+### ملاحظات
+- تعديل الجداول: `npm run db:migrate` محلياً ينشئ migration جديدة، وتُطبَّق على Turso تلقائياً في النشر التالي.
+- الحد الأقصى لحجم الملف المرفوع ٤ ميجابايت (حد Vercel لحجم الطلب ٤٫٥ ميجابايت).
+- خطة Vercel المجانية (Hobby) مخصّصة للاستخدام غير التجاري حسب شروطها.
 - `SESSION_SECRET` يجب أن يكون عشوائياً وطويلاً (32+ حرفاً).

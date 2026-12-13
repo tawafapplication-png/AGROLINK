@@ -98,7 +98,9 @@ export const adminEn: AdminMessages = {
   upload: {
     none: "No file selected",
     type: "Unsupported file type (JPG, PNG, WEBP, AVIF, GIF, PDF)",
-    size: "Maximum size is 8 MB",
+    size: "Maximum size is 4 MB",
+    storage: "File uploads aren't set up on this server: connect Vercel Blob to the project (BLOB_READ_WRITE_TOKEN).",
+    failed: "The file couldn't be uploaded. Please try again.",
     button: "Upload file",
     remove: "Remove",
     placeholder: "https://... or upload a file",

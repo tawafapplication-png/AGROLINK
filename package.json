@@ -12,10 +12,15 @@
     "db:seed": "prisma db seed",
     "db:i18n": "tsx prisma/backfill-i18n.ts",
     "db:setup": "prisma migrate deploy && prisma db seed && tsx prisma/backfill-i18n.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "db:turso": "tsx prisma/turso-migrate.ts && tsx prisma/seed.ts",
+    "vercel-build": "prisma generate && tsx prisma/turso-migrate.ts && tsx prisma/seed.ts && next build"
   },
   "dependencies": {
+    "@libsql/client": "0.8.1",
+    "@prisma/adapter-libsql": "6.19.3",
     "@prisma/client": "6.19.3",
+    "@vercel/blob": "2.9.0",
     "clsx": "2.1.1",
     "jose": "6.3.1",
     "lucide-react": "0.544.0",
