@@ -1,6 +1,7 @@
 import { Suspense } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ExternalLink, LogOut, Sprout } from "lucide-react";
+import { ExternalLink, LogOut } from "lucide-react";
 import { logout } from "@/features/auth";
 import { db } from "@/shared/db/prisma";
 import { getAdminSearchIndex } from "../server/search-index";
@@ -16,7 +17,7 @@ import { getMessages } from "@/shared/i18n/server";
 export function AdminBrand({ label }: { label: string }) {
   return (
     <Link href="/admin" className="flex items-center gap-2.5 rounded-lg text-slate-900 transition-opacity duration-150 ease-out hover:opacity-80">
-      <span className="grid size-9 place-items-center rounded-lg bg-slate-900 text-white"><Sprout className="size-[18px]" /></span>
+      <Image src="/logo.png" alt="" width={36} height={36} className="size-9 shrink-0 object-contain" />
       <span className="text-[0.95rem] font-bold tracking-tight">{label}</span>
     </Link>
   );

@@ -1,5 +1,5 @@
+import Image from "next/image";
 import { redirect } from "next/navigation";
-import { Sprout } from "lucide-react";
 import { LoginForm } from "@/features/auth";
 import { getSession } from "@/features/auth/server/session";
 import { LanguageSwitcher } from "@/shared/i18n/language-switcher";
@@ -17,7 +17,7 @@ export default async function LoginPage({ searchParams }: { searchParams: Promis
       <LanguageSwitcher variant="admin" order={["ar", "en", "tr"]} className="absolute top-4 end-4" />
       <div className="w-full max-w-sm animate-fade-up rounded-2xl bg-white p-8 shadow-sm ring-1 ring-slate-200 [animation-duration:300ms] sm:p-9">
         <div className="mb-8 text-center">
-          <span className="mx-auto grid size-11 place-items-center rounded-xl bg-slate-900 text-white"><Sprout className="size-5" /></span>
+          <Image src="/logo.png" alt="" width={64} height={64} priority className="mx-auto size-16 object-contain" />
           <h1 className="mt-5 text-xl font-bold tracking-tight text-slate-900">{a.brand}</h1>
           <p className="mt-1.5 text-sm text-slate-500">{a.login.subtitle}</p>
         </div>
