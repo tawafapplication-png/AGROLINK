@@ -11,7 +11,8 @@
     "db:migrate": "prisma migrate dev",
     "db:seed": "prisma db seed",
     "db:i18n": "tsx prisma/backfill-i18n.ts",
-    "db:setup": "prisma migrate deploy && prisma db seed && tsx prisma/backfill-i18n.ts",
+    "db:setup": "prisma migrate deploy && prisma db seed && tsx prisma/backfill-i18n.ts && tsx prisma/data-patches.ts",
+    "db:patches": "tsx prisma/data-patches.ts",
     "db:studio": "prisma studio",
     "db:turso": "tsx prisma/turso-migrate.ts",
     "vercel-build": "prisma generate && npm run build"

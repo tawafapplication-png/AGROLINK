@@ -204,9 +204,9 @@ export const TEXT_SECTIONS: TextSection[] = [
       {
         key: "products.hero.description", label: HERO_DESC, type: "textarea",
         default: l(
-          "ست فئات من العدس حتى البذور — نفس المحفظة الموجودة في كتالوجنا الإلكتروني.",
-          "Six categories from lentils to seeds — the same portfolio you will find in our e-catalogue.",
-          "Mercimekten tohuma altı kategori — e-kataloğumuzdaki portföyün aynısı.",
+          "من البقوليات والحبوب إلى البهارات والأعشاب والصموغ الطبيعية — نفس المحفظة الموجودة في كتالوجنا الإلكتروني.",
+          "From pulses and grains to spices, herbs and natural resins — the same portfolio you will find in our e-catalogue.",
+          "Bakliyat ve hububattan baharat, kurutulmuş ot ve doğal reçinelere — e-kataloğumuzdaki portföyün aynısı.",
         ),
       },
       { key: "products.hero.image", label: HERO_IMAGE, type: "image", default: pic("products-hero", 1920, 700) },

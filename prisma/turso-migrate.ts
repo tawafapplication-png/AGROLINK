@@ -1,6 +1,7 @@
 // Prepares the Turso database before every Vercel build (`npm run build` runs it first):
 // 1. applies prisma/migrations/*/migration.sql (Prisma Migrate can't connect to Turso) — applied ones are skipped;
-// 2. fills the initial content, only when the database is empty (prisma/seed.ts checks).
+// 2. fills the initial content, only when the database is empty (prisma/seed.ts checks);
+// 3. adds later content once per database (prisma/data-patches.ts → prisma/data/*.ts).
 // Local development keeps using `npm run db:migrate` / `npm run db:setup` on the SQLite file.
 import { execSync } from "node:child_process";
 import { readdir, readFile } from "node:fs/promises";
@@ -32,7 +33,9 @@ async function main() {
   console.log(applied ? `Turso: ${applied} migration(s) applied.` : "Turso: database is up to date.");
   db.close();
 
-  execSync("npx tsx prisma/seed.ts", { stdio: "inherit", cwd: path.join(__dirname, "..") });
+  const cwd = path.join(__dirname, "..");
+  execSync("npx tsx prisma/seed.ts", { stdio: "inherit", cwd });
+  execSync("npx tsx prisma/data-patches.ts", { stdio: "inherit", cwd });
 }
 
 main().catch((e) => {
